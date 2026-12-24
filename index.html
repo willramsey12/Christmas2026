@@ -81,11 +81,28 @@ section{grid-area:1/1}
  #note,#from{font-size:25px}
 }
 .side{display:grid;gap:20px}
+/* phone held sideways: words and button on the left, picture beside them */
+@media(orientation:landscape) and (max-height:479px){
+ #scene{height:auto;bottom:auto;aspect-ratio:3/2}
+ #wrap{grid-template:1fr auto/1fr 1fr;min-height:0;padding:16px 28px 22px;column-gap:24px}
+ #wrap header{grid-area:1/1;align-self:start}
+ #count{margin-top:4px}
+ #open{grid-area:2/1}
+ #box{grid-area:1/2/3/3;align-self:end;width:min(42vw,84vh)}
+ h1{font-size:32px}
+ #gift{min-height:0}
+ .show{flex-direction:row;align-items:center;gap:24px;padding:14px 24px 18px}
+ #photo{flex:1 1 44%;height:100%;min-height:0}
+ .side{flex:1 1 50%;gap:12px}
+ .words{gap:4px}.words h2{font-size:26px}
+ #note,#from{font-size:19px}#home{font-size:16px}
+ .big{min-height:60px;padding:12px 20px}
+}
 @media(prefers-reduced-motion:reduce){#flakes{display:none}.idle #whole{animation:none}}
 </style>
 </head>
 <body>
-<svg id="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<svg id="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
  <defs>
   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3358"/><stop offset=".3" stop-color="#3f5c8a"/><stop offset=".46" stop-color="#a98ba6"/><stop offset=".56" stop-color="#f0b7a2"/></linearGradient>
   <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d5e0ee"/></linearGradient>
@@ -196,8 +213,9 @@ const load=g=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.one
 for(const g of gifts)g.ready=g.photo?load(g).catch(()=>new Promise(r=>setTimeout(r,1500)).then(()=>load(g))).catch(()=>null):Promise.resolve(null);
 
 const picture=g=>{
- if(g.photo){const i=new Image();i.src=g.photo;i.alt=g.alt||g.name;return i}
- const d=document.createElement('div');d.className='soon';d.textContent='Photo goes here';return d;
+ const d=document.createElement('div');d.className='soon';d.textContent=g.photo?'The photo couldn’t load':'Photo goes here';
+ if(!g.photo)return d;
+ const i=new Image();i.onerror=()=>i.replaceWith(d);i.src=g.photo;i.alt=g.alt||g.name;return i;
 };
 const show=id=>{for(const s of['wrap','gift','all'])$(s).hidden=s!==id;scrollTo(0,0)};
 const move=(el,frames,ms,ease='ease-in-out',delay=0)=>el.animate(frames,{duration:calm?1:ms,delay:calm?0:delay,easing:ease,fill:'both'}).finished;
