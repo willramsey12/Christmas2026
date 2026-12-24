@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A Christmas surprise</title>
-<meta name="claude:search" content="A Christmas gift-opening page. One wrapped present with a name tag sits in the snow by a mountain cabin at dusk; a big Open gift button unwraps it and shows a large photo of the gift with a short note. Also called a digital present, virtual gift reveal or online unwrapping.">
+<meta name="claude:search" content="A Christmas gift-opening page. One wrapped present with a name tag sits in the snow by a mountain cabin at dusk; a big Open gift button unwraps it and shows a large photo of the gift with a short note and a link to the item. Also called a digital present, virtual gift reveal or online unwrapping.">
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root{color-scheme:light;--ink:#1c2536;--snow:#f6f8fb;--red:#b01c2e;--red-deep:#8c1322}
@@ -54,7 +54,8 @@ section{grid-area:1/1}
 .words h2{font-size:clamp(27px,7.4vw,46px)}
 #note{font-size:21px;text-wrap:balance}
 #from{font-weight:600;font-size:21px}
-#home{color:#48556b;font-size:18px}
+#shop{display:inline-block;padding:9px 10px;color:var(--red);font-weight:600;font-size:20px;text-underline-offset:4px;overflow-wrap:anywhere}
+#shop:focus-visible{outline:4px solid #1f6feb;border-radius:8px}
 .soon{display:grid;place-content:center;height:100%;padding:20px;text-align:center;background:#dfe7f1;color:#33415a;font-size:22px}
 
 .bit{position:fixed;left:0;top:0;z-index:5;width:11px;height:15px;border-radius:2px;pointer-events:none}
@@ -80,7 +81,7 @@ section{grid-area:1/1}
  #photo{flex:1 1 44%;height:100%;min-height:0}
  .side{flex:1 1 50%;gap:12px}
  .words{gap:4px}.words h2{font-size:26px}
- #note,#from{font-size:19px}#home{font-size:16px}
+ #note,#from{font-size:19px}#shop{font-size:18px}
  .big{min-height:60px;padding:12px 20px}
 }
 @media(prefers-reduced-motion:reduce){#flakes{display:none}.idle #whole{animation:none}}
@@ -129,7 +130,7 @@ section{grid-area:1/1}
     <g id="whole">
      <g id="back" opacity="0"><path d="M44 146 66 122H274L296 146Z" fill="var(--inside)"/></g>
      <ellipse id="light" class="part" cx="170" cy="130" rx="170" ry="130" fill="url(#glow)" opacity="0"/>
-     <g id="peek" opacity="0"><rect x="112" y="156" width="116" height="146" rx="8" fill="#fafafa"/><image id="peekimg" x="112" y="156" width="116" height="146" preserveAspectRatio="xMidYMid meet"/></g>
+     <g id="peek" opacity="0"><rect id="peekbg" x="112" y="156" width="116" height="146" rx="8" fill="#fafafa"/><image id="peekimg" x="112" y="156" width="116" height="146" preserveAspectRatio="xMidYMid meet"/></g>
      <g id="body">
       <path d="M44 144H296V306Q296 312 290 312H50Q44 312 44 306Z" fill="var(--paper)"/><path d="M44 144H296V306Q296 312 290 312H50Q44 312 44 306Z" fill="url(#print)"/>
       <path id="strap" class="part" style="transform-origin:50% 100%" d="M150 144h40v168h-40z" fill="var(--ribbon)"/>
@@ -159,7 +160,7 @@ section{grid-area:1/1}
   <div class="show">
    <figure id="photo"></figure>
    <div class="side">
-    <div class="words"><h2 id="name" tabindex="-1"></h2><p id="note"></p><p id="from"></p><p id="home">It’s waiting for you at home.</p></div>
+    <div class="words"><h2 id="name" tabindex="-1"></h2><p id="note"></p><p id="from"></p><p><a id="shop" href="#"></a></p></div>
    </div>
   </div>
  </section>
@@ -204,6 +205,8 @@ $('photo').replaceChildren(picture());
 $('name').textContent=g.name;
 $('note').textContent=g.note;$('note').hidden=!g.note;
 $('from').textContent=g.from;
+$('photo').style.background=g.bg;$('peekbg').setAttribute('fill',g.bg);
+$('shop').href=g.link;$('shop').textContent='See it on '+new URL(g.link).hostname.replace('www.','');
 
 function confetti(x,y){
  if(calm)return;
